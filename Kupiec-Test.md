@@ -37,6 +37,11 @@ CoverageTest(statistic=1.956809788230622, p_value=0.1618549171960387, reject_5pc
 
 The p-value for every possible count on 250 days at 99% (2.5 expected):
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/kupiec_pvalues-dark.svg">
+  <img alt="Kupiec p-value for 0 to 10 exceptions over 250 days; 0 and 7 or more are rejected" src="images/kupiec_pvalues-light.svg" width="720">
+</picture>
+
 | Exceptions | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Kupiec p | **0.025** | 0.278 | 0.742 | 0.758 | 0.381 | 0.162 | 0.059 | **0.019** | **0.005** | **0.001** | **0.000** |
@@ -46,6 +51,13 @@ Two things to notice. **Zero exceptions is rejected** ($p = 0.025$): a model tha
 ### 5.4 How much data does Kupiec need?
 
 That last point is a real limitation. Suppose a model is actually wrong by a factor of two: it is beaten 2% of the time instead of 1%. How often would Kupiec catch it? Computed exactly from the binomial distribution:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/kupiec_power-dark.svg">
+  <img alt="Probability that Kupiec rejects a 99% VaR that is really beaten 2% of the time, against the number of days tested: 24% at 250 days, 78% at 1,000, 98% at 2,262" src="images/kupiec_power-light.svg" width="720">
+</picture>
+
+The curve climbs in steps rather than smoothly because exception counts are whole numbers: the rejection threshold jumps from one count to the next as the sample grows.
 
 | Days tested | Chance of catching the bad model (power) | False alarm rate on a correct model |
 |---|---|---|

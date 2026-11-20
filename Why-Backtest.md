@@ -5,7 +5,21 @@ A VaR is a **falsifiable promise**. A 99% VaR promises two things:
 1. **Right frequency.** The loss exceeds VaR on about 1% of days. Not 2%, but not 0.1% either: a VaR that is never beaten is too conservative and ties up capital for nothing.
 2. **No clustering.** The bad days are spread out at random. If an exception today makes one tomorrow more likely, the model is too slow to react when markets change, which is exactly when you need it.
 
-A **backtest** checks both promises against what actually happened.
+A **backtest** checks both promises against what actually happened. The whole pipeline, as `backtest_var` runs it:
+
+```mermaid
+flowchart LR
+    R[Daily returns] --> W["Rolling window<br/>days t-250 to t-1"]
+    W --> V["VaR forecast for day t<br/>historical, parametric<br/>or Cornish-Fisher"]
+    V --> X{"Loss on day t<br/>beyond VaR?"}
+    R --> X
+    X -->|"yes: 1, no: 0"| H[Hit sequence]
+    H --> K["Kupiec<br/>right number?"]
+    H --> C["Christoffersen<br/>no clusters?"]
+    K --> CC[Conditional coverage]
+    C --> CC
+    H --> B["Basel zone<br/>last 250 days, 99%"]
+```
 
 ### 3.1 Exceptions and the hit sequence
 
@@ -23,14 +37,10 @@ The VaR for day $t$ must be computed only from returns **strictly before** $t$. 
 
 `rolling_var(returns, method, confidence, window=250)` slides a 250-day window one day at a time:
 
-```
-day:      1 ............... 250 | 251
-          [ window for day 251 ]  ^ forecast VaR(251), then compare with r(251)
-
-day:      2 ................ 251 | 252
-           [ window for day 252 ]  ^ forecast VaR(252), compare with r(252)
-...
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/rolling_window-dark.svg">
+  <img alt="Three rows of day cells: for each forecast, the 250 previous days form the window, the next day is tested, later days are never seen" src="images/rolling_window-light.svg" width="720">
+</picture>
 
 The first 250 days only seed the window and are never tested. A test in the suite (`test_rolling_var_has_no_look_ahead`) changes every return from day 300 on and checks that the VaR forecasts up to day 300 do not move by a single digit.
 

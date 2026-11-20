@@ -88,7 +88,7 @@ pip install -e ".[dev]"
 python scripts/var_backtest_report.py      # needs network (Yahoo)
 ```
 
-It prints one Markdown table per instrument and writes `docs/img/var_backtest_portfolio.png`. The setup (instruments, 10 years, window 250, 95% and 99%) is fixed in the script on purpose: changing it until the results look good would defeat the point of a backtest.
+It prints one Markdown table per instrument and writes `docs/images/var_backtest_portfolio.png`. The figures of this guide come from `python scripts/guide_figures.py` (offline): every number they draw is computed by the project's code or by scipy's exact distributions. The setup (instruments, 10 years, window 250, 95% and 99%) is fixed in the script on purpose: changing it until the results look good would defeat the point of a backtest.
 
 ### 10.4 Running the tests
 

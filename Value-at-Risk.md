@@ -16,19 +16,10 @@ $p$ is the **exception probability**: 5% at 95% confidence, 1% at 99%. In MacroQ
 
 Graphically, VaR is a point on the left tail of the distribution of returns, the point that leaves exactly $p$ of the probability to its left:
 
-```
-            probability of each daily return
-                        ___
-                      /     \
-                    /         \
-                  /             \
-        ____ ___/                 \___ ____
-       |////|                              
-  -----+----+-----------0------------------->  return
-       |  -VaR
-       |
-   area p = 1% (the bad days)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/var_tail-dark.svg">
+  <img alt="Normal distribution of daily returns with the left 1% shaded; VaR 99% sits at -2.33%" src="images/var_tail-light.svg" width="720">
+</picture>
 
 The entire difficulty is that we do not know this distribution. We only see the past, and each VaR model is a different guess at the shape of the left tail.
 
@@ -64,7 +55,12 @@ $$
 \text{VaR} = -(0 + (-2.326) \times 0.01) = 0.02326 = 2.33\%
 $$
 
-On \$1,000,000 that is \$23,263. Smooth and stable, but if real returns have **fat tails** (big moves more frequent than the bell curve says, which is the rule in credit markets), this VaR is too small and gets beaten too often.
+On \$1,000,000 that is \$23,263. Smooth and stable, but if real returns have **fat tails** (big moves more frequent than the bell curve says, which is the rule in credit markets), this VaR is too small and gets beaten too often. The figure compares a normal distribution with a fat-tailed one of exactly the same volatility: beyond the normal 99% VaR, the fat-tailed market puts 1.51% of days instead of 1%, so a normal VaR would be beaten half as often again as it promises.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/fat_tails-dark.svg">
+  <img alt="Left tail of a normal and a fat-tailed distribution with the same volatility; beyond the normal VaR the fat-tailed one leaves 1.51% of days instead of 1%" src="images/fat_tails-light.svg" width="720">
+</picture>
 
 ### 2.3 Cornish-Fisher VaR: bend the bell curve
 

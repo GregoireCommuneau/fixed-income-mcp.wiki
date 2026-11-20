@@ -43,6 +43,13 @@ When a cell is empty (for example no exception was ever followed by another, $n_
 
 A 30-day hit sequence with two pairs of back-to-back exceptions:
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/hit_sequence-dark.svg">
+  <img alt="Thirty day cells with exceptions on days 11, 12, 16 and 17, forming two back-to-back pairs" src="images/hit_sequence-light.svg" width="720">
+</picture>
+
+The same sequence as zeros and ones:
+
 ```
 0 0 0 0 0 0 0 0 0 0 | 1 1 0 0 0 1 1 0 0 0 | 0 0 0 0 0 0 0 0 0 0
 ```
