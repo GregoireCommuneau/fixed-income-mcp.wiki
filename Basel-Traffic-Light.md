@@ -4,9 +4,9 @@ Banks regulated under the Basel framework must backtest their 99% one-day VaR on
 
 If the model is correct, each day is an independent coin flip with probability 1% of an exception, so the count follows a **binomial distribution** $\text{Bin}(250, 0.01)$. Its cumulative probability $P(X \leq x)$ decides the zone:
 
-- **green** if $P(X \leq x) < 95\%$
+- **green** if $P(X \leq x)$ is below 95%
 - **yellow** if between 95% and 99.99%
-- **red** if $P(X \leq x) \geq 99.99\%$
+- **red** if $P(X \leq x)$ is 99.99% or more
 
 | Exceptions in 250 days | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

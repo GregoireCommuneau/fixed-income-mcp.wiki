@@ -26,7 +26,7 @@ flowchart TD
 A day is an **exception** (also called a breach or violation) when the realised loss is larger than the VaR forecast for that day:
 
 $$
-I_t = 1 \ \text{ if } r_t < -\text{VaR}_t, \qquad I_t = 0 \ \text{ otherwise}
+I_t = 1 \quad \text{if } r_t < -\text{VaR}_t, \qquad I_t = 0 \quad \text{otherwise}
 $$
 
 The list $I_1, I_2, \dots, I_n$ of zeros and ones is the **hit sequence**. Everything that follows is a test on this sequence. In code: `exceptions(returns, var)` returns it as a boolean Series.
